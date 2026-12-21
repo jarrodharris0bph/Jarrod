@@ -1,0 +1,138 @@
+# Kennedy St Shared Path - rate book additions for BPH Pricer - 21/12/2026
+# Paste the plant entries under "plant:" and the crews under "crews:" in config/rates.yaml.
+# Every rate is from the Bphcivil rates 2026 card or an existing rates.yaml entry. Nothing existing is changed.
+plant:
+  auger5:
+    label: Auger attachment for 5 t / 8 t excavator
+    rate: 43.75
+    source: 'Bphcivil rates 2026: $350/day, / 8 h. Added for Kennedy St 21/12/2026'
+  profiler:
+    label: Bobcat road profiler W600 D150
+    rate: 50
+    source: 'Bphcivil rates 2026: $400/day, / 8 h. Added for Kennedy St 21/12/2026'
+  breaker8:
+    label: Rock breaker for 8 t excavator
+    rate: 50
+    source: 'Bphcivil rates 2026: $400/day, / 8 h. Added for Kennedy St 21/12/2026'
+crews:
+  ks_dig:
+    label: 'Linear dig and cart: 5 t exc + 2 tippers + labourer'
+    parts:
+    - p: exc5
+    - p: tipper
+      n: 2
+    - p: lab
+  ks_roll:
+    label: 'Proof roll: 5 t smooth roller on day hire (run by bobcat/water operator)'
+    parts:
+    - p: roller5s
+      basis: day_hire
+  ks_path:
+    label: 'Path base: T770 + 5 t roller on day hire + water truck + labourer'
+    parts:
+    - p: bob
+    - p: roller5s
+      basis: day_hire
+    - p: water
+    - p: lab
+  ks_prep:
+    label: 'Kerb prep: T770 + 5 t roller on day hire'
+    parts:
+    - p: bob
+    - p: roller5s
+      basis: day_hire
+  ks_remove:
+    label: 'Break out and cart: T770 + tipper'
+    parts:
+    - p: bob
+    - p: tipper
+  ks_remove_lab:
+    label: 'Break out and cart: T770 + tipper + labourer'
+    parts:
+    - p: bob
+    - p: tipper
+    - p: lab
+  ks_remove_lab2:
+    label: 'Break out and place: T770 + tipper + 2 labourers'
+    parts:
+    - p: bob
+    - p: tipper
+    - p: lab
+      n: 2
+  ks_exc5_tip:
+    label: 5 t exc + tipper
+    parts:
+    - p: exc5
+    - p: tipper
+  ks_exc5_tip_lab:
+    label: 5 t exc + tipper + labourer
+    parts:
+    - p: exc5
+    - p: tipper
+    - p: lab
+  ks_pipe:
+    label: 'Short pipe crossings: 5 t exc + tipper + 2 labourers'
+    parts:
+    - p: exc5
+    - p: tipper
+    - p: lab
+      n: 2
+  ks_conc:
+    label: 'Concrete: supervisor + 3 labourers'
+    parts:
+    - p: sup
+    - p: lab
+      n: 3
+  ks_lab:
+    label: Labourer
+    parts:
+    - p: lab
+  ks_lab2:
+    label: 2 labourers
+    parts:
+    - p: lab
+      n: 2
+  ks_tip:
+    label: Tipper (collect precast)
+    parts:
+    - p: tipper
+  ks_sign:
+    label: 'Signs: 1.8 t exc with auger + labourer'
+    parts:
+    - p: exc2
+    - p: lab
+  ks_seat:
+    label: 'Furniture / garden bed: 1.8 t exc + 2 labourers'
+    parts:
+    - p: exc2
+    - p: lab
+      n: 2
+  ks_bollard:
+    label: 'Bollards: 5 t exc + auger + 2 labourers'
+    parts:
+    - p: exc5
+    - p: auger5
+    - p: lab
+      n: 2
+  ks_mill:
+    label: 'Mill: T770 + profiler + tipper + labourer'
+    parts:
+    - p: bob
+    - p: profiler
+    - p: tipper
+    - p: lab
+  ks_rock:
+    label: 'Rock: 8 t exc + breaker + tipper + labourer'
+    parts:
+    - p: exc8
+    - p: breaker8
+    - p: tipper
+    - p: lab
+  ks_clean_mob:
+    label: Clean-up crew (T770 + tipper + labourer) 2 days, with float 20 h spread over the same 2 days (n = 1.25)
+    parts:
+    - p: bob
+    - p: tipper
+    - p: lab
+    - p: float
+      n: 1.25

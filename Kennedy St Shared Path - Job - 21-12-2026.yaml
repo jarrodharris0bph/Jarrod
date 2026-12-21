@@ -1,0 +1,1391 @@
+# Kennedy St Shared Path Stage 1 (M2026-60) - BPH Pricer job - DRAFT 21/12/2026
+# For BPH Pricer 0.4.20: the job carries its own crews and extra plant (crews:, plant_extra:), so rates.yaml needs no changes.
+job:
+  name: Kennedy St Shared Path
+  client: Mount Alexander Shire Council
+  site: Kennedy Street, Castlemaine - Parker St to Forest St, Stage 1
+  boq_ref: M2026-60 Schedule B (RFT Attachments 1-12)
+  pricing_date: 21/12/2026
+  tender_close: 29/01/2027
+  contract: AS 4000-1997 lump sum; quantities not a contract document
+  status: DRAFT for Harry review. Markup for Adam. Converted from the 20/12/2026 working estimate.
+rock_basis: hopleys_list
+scope_include:
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+- '11'
+- '12'
+- PS
+crews:
+  ks_dig:
+    label: 'Linear dig and cart: 5 t exc + 2 tippers + labourer'
+    parts:
+    - p: exc5
+    - p: tipper
+      n: 2
+    - p: lab
+  ks_roll:
+    label: 'Proof roll: 5 t smooth roller on day hire (run by bobcat/water operator)'
+    parts:
+    - p: roller5s
+      basis: day_hire
+  ks_path:
+    label: 'Path base: T770 + 5 t roller on day hire + water truck + labourer'
+    parts:
+    - p: bob
+    - p: roller5s
+      basis: day_hire
+    - p: water
+    - p: lab
+  ks_prep:
+    label: 'Kerb prep: T770 + 5 t roller on day hire'
+    parts:
+    - p: bob
+    - p: roller5s
+      basis: day_hire
+  ks_remove:
+    label: 'Break out and cart: T770 + tipper'
+    parts:
+    - p: bob
+    - p: tipper
+  ks_remove_lab:
+    label: 'Break out and cart: T770 + tipper + labourer'
+    parts:
+    - p: bob
+    - p: tipper
+    - p: lab
+  ks_remove_lab2:
+    label: 'Break out and place: T770 + tipper + 2 labourers'
+    parts:
+    - p: bob
+    - p: tipper
+    - p: lab
+      n: 2
+  ks_exc5_tip:
+    label: 5 t exc + tipper
+    parts:
+    - p: exc5
+    - p: tipper
+  ks_exc5_tip_lab:
+    label: 5 t exc + tipper + labourer
+    parts:
+    - p: exc5
+    - p: tipper
+    - p: lab
+  ks_pipe:
+    label: 'Short pipe crossings: 5 t exc + tipper + 2 labourers'
+    parts:
+    - p: exc5
+    - p: tipper
+    - p: lab
+      n: 2
+  ks_conc:
+    label: 'Concrete: supervisor + 3 labourers'
+    parts:
+    - p: sup
+    - p: lab
+      n: 3
+  ks_lab:
+    label: Labourer
+    parts:
+    - p: lab
+  ks_lab2:
+    label: 2 labourers
+    parts:
+    - p: lab
+      n: 2
+  ks_tip:
+    label: Tipper (collect precast)
+    parts:
+    - p: tipper
+  ks_sign:
+    label: 'Signs: 1.8 t exc with auger + labourer'
+    parts:
+    - p: exc2
+    - p: lab
+  ks_seat:
+    label: 'Furniture / garden bed: 1.8 t exc + 2 labourers'
+    parts:
+    - p: exc2
+    - p: lab
+      n: 2
+  ks_bollard:
+    label: 'Bollards: 5 t exc + auger + 2 labourers'
+    parts:
+    - p: exc5
+    - p: auger5
+    - p: lab
+      n: 2
+  ks_mill:
+    label: 'Mill: T770 + profiler + tipper + labourer'
+    parts:
+    - p: bob
+    - p: profiler
+    - p: tipper
+    - p: lab
+  ks_rock:
+    label: 'Rock: 8 t exc + breaker + tipper + labourer'
+    parts:
+    - p: exc8
+    - p: breaker8
+    - p: tipper
+    - p: lab
+  ks_clean:
+    label: 'Clean-up crew: T770 + tipper + labourer'
+    parts:
+    - p: bob
+    - p: tipper
+    - p: lab
+plant_extra:
+  auger5:
+    label: Auger attachment for 5 t / 8 t excavator
+    rate: 43.75
+    source: 'Bphcivil rates 2026: $350/day, / 8 h. Added for Kennedy St 21/12/2026'
+  profiler:
+    label: Bobcat road profiler W600 D150
+    rate: 50
+    source: 'Bphcivil rates 2026: $400/day, / 8 h. Added for Kennedy St 21/12/2026'
+  breaker8:
+    label: Rock breaker for 8 t excavator
+    rate: 50
+    source: 'Bphcivil rates 2026: $400/day, / 8 h. Added for Kennedy St 21/12/2026'
+work_items:
+- ref: 1.01a
+  desc: Supervision 0.5 FTE x 13 wk (260 h) + office QA/OHS/SWMS set-up (30 h)
+  qty: 1
+  unit: Item
+  crew: sup_only
+  days: 36.25
+  note: Program ~13 weeks ASSUMED
+- ref: 1.01b
+  desc: Pit clean-out at start and PC, final clean-up (2 days), then float mob/demob 20 h
+  qty: 1
+  unit: Item
+  crew: ks_clean
+  days: 2
+  stages:
+  - crew: ks_clean
+    days: 2
+  - crew: float_only
+    days: 2.5
+  note: 'Float: 5 machines x 2 h x 2 ways'
+- ref: 1.03a
+  desc: Labourer to remove locating paint
+  qty: 1
+  unit: Item
+  crew: ks_lab
+  days: 1
+- ref: 1.05a
+  desc: Prepare CMP (16 h) + erosion and sediment control materials
+  qty: 1
+  unit: Item
+  crew: sup_only
+  days: 2
+  other_materials: 1500
+- ref: 1.05b
+  desc: Install and maintain controls
+  qty: 1
+  unit: Item
+  crew: ks_lab
+  days: 2
+- ref: 3.01a
+  desc: Dig and cart (~65 m3/day in situ, narrow linear dig)
+  qty: 321
+  unit: m3
+  crew: ks_dig
+  days: 5
+  note: Production ASSUMED
+- ref: 3.01b
+  desc: Proof roll subgrade
+  qty: 321
+  unit: m3
+  crew: ks_roll
+  days: 2
+- ref: 3.02a
+  desc: Place and compact (T770 + roller + water truck on day hire); Type A capping supplied
+  qty: 47
+  unit: m3
+  crew: bc770_roll
+  days: 1
+  other_materials: 1548.44
+  note: 'Capping: Hopleys Type A $15.10/t inc GST (28/07/2026), 2.4 t/m3'
+- ref: 3.02b
+  desc: 'Cart capping Bendigo to Castlemaine: 5 loads x 2 h'
+  qty: 47
+  unit: m3
+  crew: tt_only
+  days: 1.25
+- ref: 4.01a
+  desc: 3 short crossings, 2 days
+  qty: 24
+  unit: m
+  crew: ks_pipe
+  days: 2
+  rock:
+    class: class2
+    trench_section_m2: 0.54
+  other_materials: 2280
+  note: Length ASSUMED 3 x 8 m. Trench 0.6 x 0.9 m. RCP $95/m ALLOWANCE
+- ref: 4.02a
+  desc: Excavate and cart for bricklayer
+  qty: 15
+  unit: m
+  crew: ks_exc5_tip_lab
+  days: 1
+- ref: 4.03a
+  desc: 225 PVC 10 m with winged headwall and beaching
+  qty: 10
+  unit: m
+  crew: exc5_lab
+  days: 1
+  rock:
+    class: class2
+    trench_section_m2: 0.125
+  other_materials: 886.45
+  note: PVC $55/m ALLOWANCE; headwall Golden City; armour Hopleys
+- ref: 5.01a
+  desc: Install 2 pits (0.75 day each)
+  qty: 2
+  unit: no.
+  crew: exc5_lab
+  days: 1.5
+  other_materials: 2340
+  note: 'Golden City: 600x900x900 pit $325, Eco Weave 600x900 Class D encased $745; base ALLOWANCE'
+- ref: 5.01b
+  desc: Collect precast from Golden Square (tipper 3 h)
+  qty: 2
+  unit: no.
+  crew: ks_tip
+  days: 0.375
+- ref: 5.02a
+  desc: Demolish and install winged headwall
+  qty: 1
+  unit: no.
+  crew: exc5_lab
+  days: 0.5
+  other_materials: 325
+- ref: 5.03a
+  desc: Install pit
+  qty: 1
+  unit: no.
+  crew: exc5_lab
+  days: 0.5
+  other_materials: 860
+- ref: 5.04a
+  desc: Raise pit with riser
+  qty: 1
+  unit: no.
+  crew: exc5_lab
+  days: 0.5
+  other_materials: 150
+  note: Riser size ASSUMED
+- ref: 5.05a
+  desc: Install 4 flat headwalls
+  qty: 4
+  unit: no.
+  crew: exc5_lab
+  days: 1
+  other_materials: 420
+- ref: 6.01a
+  desc: Asphalt footpath 2.5 m wide - 100 mm Class 2 FCR, place and compact
+  qty: 2175
+  unit: m2
+  crew: ks_path
+  production: 300
+  rock: &id001
+    class: class2
+    thickness_m: 0.1
+  other_materials: 15660.0
+  note: 300 m2/day ASSUMED. Timber edging $9/m ALLOWANCE (0.8 m per m2). Area from cross-sections less TPZ
+- ref: 6.01b
+  desc: Timber edging install (2 labourers @ 200 m/day)
+  qty: 2175
+  unit: m2
+  crew: ks_lab2
+  days: 8.7
+- ref: 6.02a
+  desc: Asphalt footpath 2.0-2.3 m wide - 100 mm Class 2 FCR, place and compact
+  qty: 579
+  unit: m2
+  crew: ks_path
+  production: 270
+  rock: *id001
+  other_materials: 4585.68
+  note: '270 m2/day ASSUMED. Timber edging $9/m ALLOWANCE (0.88 m per m2). '
+- ref: 6.02b
+  desc: Timber edging install (2 labourers @ 200 m/day)
+  qty: 579
+  unit: m2
+  crew: ks_lab2
+  days: 2.5476
+- ref: 6.03a
+  desc: Asphalt footpath 1.5 m links - 100 mm Class 2 FCR, place and compact
+  qty: 20
+  unit: m2
+  crew: ks_path
+  production: 120
+  rock: *id001
+  other_materials: 239.4
+  note: 120 m2/day ASSUMED. Timber edging $9/m ALLOWANCE (1.33 m per m2). Area ALLOWANCE
+- ref: 6.03b
+  desc: Timber edging install (2 labourers @ 200 m/day)
+  qty: 20
+  unit: m2
+  crew: ks_lab2
+  days: 0.133
+- ref: 6.04a
+  desc: TPZ asphalt footpath 2.0-2.3 m - 100 mm Class 2 FCR, place and compact, geotextile
+  qty: 79
+  unit: m2
+  crew: ks_path
+  production: 200
+  rock: *id001
+  other_materials: 842.93
+  note: 200 m2/day ASSUMED. Timber edging $9/m ALLOWANCE (0.88 m per m2). TPZ length ASSUMED 35 m
+- ref: 6.04b
+  desc: Timber edging install (2 labourers @ 200 m/day) + hand prep in TPZ @ 150 m2/day
+  qty: 79
+  unit: m2
+  crew: ks_lab2
+  days: 0.8743
+- ref: 6.05a
+  desc: TPZ asphalt footpath 2.5 m - 100 mm Class 2 FCR, place and compact, geotextile
+  qty: 250
+  unit: m2
+  crew: ks_path
+  production: 200
+  rock: *id001
+  other_materials: 2487.5
+  note: 200 m2/day ASSUMED. Timber edging $9/m ALLOWANCE (0.8 m per m2). TPZ length ASSUMED 100 m
+- ref: 6.05b
+  desc: Timber edging install (2 labourers @ 200 m/day) + hand prep in TPZ @ 150 m2/day
+  qty: 250
+  unit: m2
+  crew: ks_lab2
+  days: 2.6667
+- ref: 6.06a
+  desc: Asphalt seating areas - 100 mm Class 2 FCR, place and compact
+  qty: 30
+  unit: m2
+  crew: ks_path
+  production: 100
+  rock: *id001
+  other_materials: 270.0
+  note: 100 m2/day ASSUMED. Timber edging $9/m ALLOWANCE (1.0 m per m2). 3 x 10 m2 ALLOWANCE
+- ref: 6.06b
+  desc: Timber edging install (2 labourers @ 200 m/day)
+  qty: 30
+  unit: m2
+  crew: ks_lab2
+  days: 0.15
+- ref: 8.01a
+  desc: Remove existing kerb and cart; 150 mm Class 3 bedding
+  qty: 20
+  unit: m
+  crew: ks_exc5_tip
+  days: 0.5
+  rock:
+    class: class3
+    trench_section_m2: 0.09
+  note: Length ASSUMED 20 m
+- ref: 8.01b
+  desc: 'Prep: T770 + roller'
+  qty: 20
+  unit: m
+  crew: ks_prep
+  days: 0.5
+- ref: 8.02a
+  desc: Demolish island, prep, place infill
+  qty: 1
+  unit: Item
+  crew: ks_remove_lab2
+  days: 1
+  other_materials: 320
+- ref: 8.03a
+  desc: Plinth and tiles
+  qty: 18
+  unit: m2
+  crew: ks_lab2
+  days: 1
+  other_materials: 3546.0
+  note: Qty ASSUMED 18 m2; tiles $165/m2 ALLOWANCE
+- ref: 8.04a
+  desc: Remove and cart
+  qty: 1
+  unit: Item
+  crew: ks_remove
+  days: 0.5
+  other_materials: 160
+- ref: 8.04b
+  desc: Reinstate driveway
+  qty: 1
+  unit: Item
+  crew: ks_lab
+  days: 1
+- ref: 8.05a
+  desc: Remove and cart
+  qty: 1
+  unit: Item
+  crew: ks_remove
+  days: 1
+  other_materials: 192
+- ref: 8.05b
+  desc: Reinstate
+  qty: 1
+  unit: Item
+  crew: ks_lab
+  days: 1
+- ref: 9.01aa
+  desc: 150 mm 32 MPa industrial crossing SL82 - 6 m wide (Council row 50) - remove existing, 100 mm Class 3 bedding, concrete
+    and mesh
+  qty: 60
+  unit: m2
+  crew: ks_remove
+  production: 60
+  rock: &id002
+    class: class3
+    thickness_m: 0.1
+  other_materials: 3933.0
+  note: Concrete $340/m3 ALLOWANCE +5% waste. Area ASSUMED
+- ref: 9.01ab
+  desc: Form, place, finish (supervisor + 3 labourers @ 35 m2/day)
+  qty: 60
+  unit: m2
+  crew: ks_conc
+  production: 35
+- ref: 9.01ba
+  desc: 150 mm 32 MPa industrial crossing SL82 - 8 m wide (Council row 51) - remove existing, 100 mm Class 3 bedding, concrete
+    and mesh
+  qty: 40
+  unit: m2
+  crew: ks_remove
+  production: 60
+  rock: *id002
+  other_materials: 2622.0
+  note: Concrete $340/m3 ALLOWANCE +5% waste. Area ASSUMED
+- ref: 9.01bb
+  desc: Form, place, finish (supervisor + 3 labourers @ 35 m2/day)
+  qty: 40
+  unit: m2
+  crew: ks_conc
+  production: 35
+- ref: 9.01ca
+  desc: 125 mm 25 MPa crossing SL72 - 4 m wide (Council row 52) - remove existing, 100 mm Class 3 bedding, concrete and mesh
+  qty: 30
+  unit: m2
+  crew: ks_remove
+  production: 60
+  rock: *id002
+  other_materials: 1560.0
+  note: Concrete $320/m3 ALLOWANCE +5% waste. Area ASSUMED
+- ref: 9.01cb
+  desc: Form, place, finish (supervisor + 3 labourers @ 35 m2/day)
+  qty: 30
+  unit: m2
+  crew: ks_conc
+  production: 35
+- ref: 10.01a
+  desc: Mill with BPH profiler
+  qty: 95
+  unit: m2
+  crew: ks_mill
+  days: 1
+  note: Area ASSUMED
+- ref: 11P
+  desc: 'New signs on posts (52 no.): 1 h each, 1.8 t exc with auger + labourer'
+  qty: 52
+  unit: no.
+  crew: ks_sign
+  days: 6.5
+  other_materials: 11440
+  note: Face $110, post/brackets $90, footing $20 ALLOWANCE. Counts from layout labels / ASSUMED
+- ref: 11B
+  desc: 'Signs on existing posts (10 no.): 1 h labourer each'
+  qty: 10
+  unit: no.
+  crew: ks_lab
+  days: 1.25
+  other_materials: 1350
+- ref: 11R
+  desc: 'Relocate existing signs (3 no.): 2 h each'
+  qty: 3
+  unit: no.
+  crew: ks_sign
+  days: 0.75
+  other_materials: 60
+- ref: 12.01a
+  desc: 0.5 day each
+  qty: 3
+  unit: no.
+  crew: exc5_lab
+  days: 1.5
+  other_materials: 600
+  note: Coliban Water fees excluded
+- ref: 12.02a
+  desc: Auger, set and concrete @ 32/day (15 min per hole)
+  qty: 350
+  unit: no.
+  crew: ks_bollard
+  production: 32
+  other_materials: 19950
+  note: About 400 symbols counted on F03-F11; 350 used - COUNT IN BLUEBEAM. Bollard $45 + footing $12 ALLOWANCE
+- ref: 12.03a
+  desc: Make-up ring and adjust
+  qty: 1
+  unit: no.
+  crew: exc5_lab
+  days: 0.5
+  other_materials: 182
+- ref: 12.05a1
+  desc: Install 2 seats
+  qty: 2
+  unit: no.
+  crew: ks_seat
+  days: 1
+  other_materials: 5800
+  note: Seat $2,900 incl. freight ALLOWANCE - get SFA quote
+- ref: 12.05b1
+  desc: Install 1 seat
+  qty: 1
+  unit: no.
+  crew: ks_seat
+  days: 0.5
+  other_materials: 2900
+- ref: 12.06a
+  desc: Supply and install 4 rails
+  qty: 4
+  unit: no.
+  crew: ks_lab2
+  days: 1
+  other_materials: 3000
+  note: Qty ASSUMED; rail $750 ALLOWANCE
+- ref: 12.07a
+  desc: 1 day crew
+  qty: 1
+  unit: Item
+  crew: ks_remove_lab
+  days: 1
+- ref: 12.08a
+  desc: Salvage blocks, remove asphalt
+  qty: 1
+  unit: Item
+  crew: ks_exc5_tip_lab
+  days: 1
+  other_materials: 1730.18
+  note: Extra bluestone $1,500 ALLOWANCE; soil 12 t Hopleys screened topsoil proxy
+- ref: 12.08b
+  desc: Reinstall blocks and soil
+  qty: 1
+  unit: Item
+  crew: ks_seat
+  days: 1
+- ref: PS1a
+  desc: 'Alt concrete path 2.5 m, per m2: prep 100 mm Class 3 bedding @ 300 m2/day, concrete 125 mm, SL72 mesh'
+  qty: 1
+  unit: m2
+  crew: bc770_roll
+  days: 0.0033
+  rock: *id002
+  other_materials: 52.0
+  note: Per m2 so the alternative does not inflate cost or rock totals
+- ref: PS1b
+  desc: Form, place, finish @ 60 m2/day, per m2
+  qty: 1
+  unit: m2
+  crew: ks_conc
+  days: 0.0167
+- ref: PS2a
+  desc: 'Alt concrete path 2.0-2.5 m, per m2: prep @ 270 m2/day, concrete, mesh'
+  qty: 1
+  unit: m2
+  crew: bc770_roll
+  days: 0.0037
+  rock: *id002
+  other_materials: 52.0
+- ref: PS2b
+  desc: Form, place, finish @ 55 m2/day, per m2
+  qty: 1
+  unit: m2
+  crew: ks_conc
+  days: 0.0182
+- ref: PS4a
+  desc: 8 t exc + breaker @ 12 m3/day
+  qty: 1
+  unit: m3
+  crew: ks_rock
+  days: 0.0833
+- ref: PS5a
+  desc: Supervisor coordination 16 h
+  qty: 1
+  unit: Item
+  crew: sup_only
+  days: 2
+- ref: PS5b
+  desc: Re-sequencing / standby 1 day
+  qty: 1
+  unit: Item
+  crew: exc5_lab
+  days: 1
+- ref: PS6a
+  desc: Relocate @ 30 m/day
+  qty: 1
+  unit: m
+  crew: ks_seat
+  days: 0.0333
+  other_materials: 13
+- ref: PS7a
+  desc: Spread @ 250 m2/day, per m2
+  qty: 1
+  unit: m2
+  crew: bob_lab
+  days: 0.004
+- ref: PS8a
+  desc: Supply and spread @ 250 m2/day, 0.12 t/m2
+  qty: 1
+  unit: m2
+  crew: bob_lab
+  days: 0.004
+  other_materials: 2.3
+- ref: PS8b
+  desc: Cartage share
+  qty: 1
+  unit: m2
+  crew: tt_only
+  days: 0.0011
+- ref: PS14a
+  desc: Supply and fit grate
+  qty: 1
+  unit: no.
+  crew: exc5_lab
+  days: 0.25
+  other_materials: 395
+  note: Eco Weave 600x900 raw - confirm pit size
+- ref: PS15a
+  desc: Remove and cart
+  qty: 1
+  unit: Item
+  crew: ks_remove
+  days: 0.5
+  other_materials: 160
+- ref: PS15b
+  desc: Reinstate
+  qty: 1
+  unit: Item
+  crew: ks_lab
+  days: 1
+boq:
+- item: '1.01'
+  desc: Site establishment and clean-up
+  unit: Item
+  qty: 1
+  ref: 1.01a
+  addon: 1.01b
+  extras:
+  - text: ALLOWANCE - amenities hire 14 wk x $250 (hire, no markup)
+    rate: 250
+    qty: 14
+    part: sub
+    mk: 0
+  - text: ALLOWANCE - permit, MOA and Powercor permit fees (no markup)
+    rate: 1500
+    qty: 1
+    part: sub
+    mk: 0
+- item: '1.02'
+  desc: Survey set-out
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE - surveyor quote needed
+    rate: 6000
+    qty: 1
+    part: sub
+- item: '1.03'
+  desc: Service location (GPR) and removal of markings
+  unit: Item
+  qty: 1
+  ref: 1.03a
+  extras:
+  - text: ALLOWANCE - locator quote needed
+    rate: 4500
+    qty: 1
+    part: sub
+- item: '1.04'
+  desc: Dilapidation report / video
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE
+    rate: 2500
+    qty: 1
+    part: sub
+- item: '1.05'
+  desc: Construction Management Plan, implement and maintain controls
+  unit: Item
+  qty: 1
+  ref: 1.05a
+  addon: 1.05b
+- item: '1.06'
+  desc: Tree protection measures to AS 4970
+  unit: Item
+  qty: 1
+  extras:
+  - text: GAME 2026-27 fence hire $0.80/m/wk (300 m x 12 wk ASSUMED) + install $77/h x 16 h; arborist ALLOWANCE $2,000
+    rate: 6112.0
+    qty: 1
+    part: sub
+- item: '2.01'
+  desc: TMP and traffic control
+  unit: Item
+  qty: 1
+  extras:
+  - text: 'GAME 2026-27: complex TMP ALLOWANCE $1,500, 4 TGS $200, 2-person crew $145/h x 120 h ASSUMED, rail surcharge, signs/barriers
+      ALLOWANCE $6,000'
+    rate: 25956
+    qty: 1
+    part: sub
+- item: '2.02'
+  desc: VMS boards
+  unit: Item
+  qty: 1
+  extras:
+  - text: 'GAME 2026-27: 2 VMS x 100 days $40/day + delivery 8 h $79'
+    rate: 8632
+    qty: 1
+    part: sub
+- item: '3.01'
+  desc: Cut road reserve to subgrade, sawcut/remove existing path, cart and dispose
+  unit: m3
+  qty: 321
+  ref: 3.01a
+  addon: 3.01b
+  extras:
+  - text: ALLOWANCE - saw cut existing asphalt/concrete
+    rate: 1500
+    qty: 1
+    part: sub
+  - text: ALLOWANCE - tip fee $15/m3 loose (cut x 1.3 bulking), no markup
+    rate: 15
+    qty: 417.3
+    part: sub
+    mk: 0
+- item: '3.02'
+  desc: Fill road reserve, imported Type A capping, place and compact
+  unit: m3
+  qty: 47
+  ref: 3.02a
+  addon: 3.02b
+- item: '4.01'
+  desc: 300 dia Class 4 RRJ RCP with CR bedding/backfill
+  unit: m
+  qty: 24
+  ref: 4.01a
+- item: '4.02'
+  desc: 570 wide brick-lined drain
+  unit: m
+  qty: 15
+  ref: 4.02a
+  extras:
+  - text: ALLOWANCE - bricklayer quote needed. Length ASSUMED 15 m
+    rate: 650
+    qty: 15
+    part: sub
+- item: '4.03'
+  desc: 225 SN8 PVC with endwall and rock beaching
+  unit: m
+  qty: 10
+  ref: 4.03a
+- item: '5.01'
+  desc: 900 x 600 grated junction pit, Class D bike-safe grate
+  unit: no.
+  qty: 2
+  ref: 5.01a
+  addon: 5.01b
+- item: '5.02'
+  desc: Reconstruct headwall to suit 300 dia (Ch798)
+  unit: no.
+  qty: 1
+  ref: 5.02a
+- item: '5.03'
+  desc: Grated bike-safe end entry pit 600 x 600 (Ch1083)
+  unit: no.
+  qty: 1
+  ref: 5.03a
+- item: '5.04'
+  desc: Raise existing pit to wombat crossing height (Ch770)
+  unit: no.
+  qty: 1
+  ref: 5.04a
+- item: '5.05'
+  desc: Headwalls to suit 300 RCP at rest areas
+  unit: no.
+  qty: 4
+  ref: 5.05a
+- item: '6.01'
+  desc: Asphalt footpath 2.5 m wide
+  unit: m2
+  qty: 2175
+  ref: 6.01a
+  addon: 6.01b
+  extras:
+  - text: ALLOWANCE $32/m2 30 mm Type L size 7 - get ES Asphalt quote
+    rate: 32
+    qty: 2175
+    part: sub
+- item: '6.02'
+  desc: Asphalt footpath 2.0-2.3 m wide
+  unit: m2
+  qty: 579
+  ref: 6.02a
+  addon: 6.02b
+  extras:
+  - text: ALLOWANCE $32/m2 30 mm Type L size 7 - get ES Asphalt quote
+    rate: 32
+    qty: 579
+    part: sub
+- item: '6.03'
+  desc: Asphalt footpath 1.5 m links
+  unit: m2
+  qty: 20
+  ref: 6.03a
+  addon: 6.03b
+  extras:
+  - text: ALLOWANCE $40/m2 30 mm Type L size 7 - get ES Asphalt quote
+    rate: 40
+    qty: 20
+    part: sub
+- item: '6.04'
+  desc: TPZ asphalt footpath 2.0-2.3 m
+  unit: m2
+  qty: 79
+  ref: 6.04a
+  addon: 6.04b
+  extras:
+  - text: ALLOWANCE $32/m2 30 mm Type L size 7 - get ES Asphalt quote
+    rate: 32
+    qty: 79
+    part: sub
+- item: '6.05'
+  desc: TPZ asphalt footpath 2.5 m
+  unit: m2
+  qty: 250
+  ref: 6.05a
+  addon: 6.05b
+  extras:
+  - text: ALLOWANCE $32/m2 30 mm Type L size 7 - get ES Asphalt quote
+    rate: 32
+    qty: 250
+    part: sub
+- item: '6.06'
+  desc: Asphalt seating areas
+  unit: m2
+  qty: 30
+  ref: 6.06a
+  addon: 6.06b
+  extras:
+  - text: ALLOWANCE $45/m2 30 mm Type L size 7 - get ES Asphalt quote
+    rate: 45
+    qty: 30
+    part: sub
+- item: '7.01'
+  desc: Line marking 100 mm dashed centreline
+  unit: m
+  qty: 1260
+  extras:
+  - text: ALLOWANCE - line marking quote
+    rate: 2.5
+    qty: 1260
+    part: sub
+- item: '7.02'
+  desc: Bike / pedestrian symbols
+  unit: no.
+  qty: 20
+  extras:
+  - text: ALLOWANCE. Qty ASSUMED
+    rate: 85
+    qty: 20
+    part: sub
+- item: '8.01'
+  desc: B2 kerb and channel incl. layback (Parker St)
+  unit: m
+  qty: 20
+  ref: 8.01a
+  addon: 8.01b
+  extras:
+  - text: ALLOWANCE - kerb subcontract (Weeroona B1 $110/m as proxy)
+    rate: 110
+    qty: 20
+    part: sub
+- item: '8.02'
+  desc: SM1 kerb, splitter island at station, concrete infill
+  unit: Item
+  qty: 1
+  ref: 8.02a
+  extras:
+  - text: ALLOWANCE - SM1 kerb 15 m x $110
+    rate: 1650
+    qty: 1
+    part: sub
+- item: '8.03'
+  desc: AccessTile+ TGSIs on concrete plinth
+  unit: m2
+  qty: 18
+  ref: 8.03a
+- item: '8.04'
+  desc: Alter driveway K&C to wider layback (Ch520)
+  unit: Item
+  qty: 1
+  ref: 8.04a
+  addon: 8.04b
+  extras:
+  - text: ALLOWANCE - sawcut + layback kerb 6 m
+    rate: 1300
+    qty: 1
+    part: sub
+- item: '8.05'
+  desc: Sawcut/remove kerb and infill, reinstate (Ch766, Ch770)
+  unit: Item
+  qty: 1
+  ref: 8.05a
+  addon: 8.05b
+  extras:
+  - text: ALLOWANCE - sawcut + kerb 8 m
+    rate: 1800
+    qty: 1
+    part: sub
+- item: 9.01a
+  desc: 150 mm 32 MPa industrial crossing SL82 - 6 m wide (Council row 50)
+  unit: m2
+  qty: 60
+  ref: 9.01aa
+  addon: 9.01ab
+  extras:
+  - text: ALLOWANCE - saw cut $300
+    rate: 5.0
+    qty: 60
+    part: sub
+- item: 9.01b
+  desc: 150 mm 32 MPa industrial crossing SL82 - 8 m wide (Council row 51)
+  unit: m2
+  qty: 40
+  ref: 9.01ba
+  addon: 9.01bb
+  extras:
+  - text: ALLOWANCE - saw cut $300
+    rate: 7.5
+    qty: 40
+    part: sub
+- item: 9.01c
+  desc: 125 mm 25 MPa crossing SL72 - 4 m wide (Council row 52)
+  unit: m2
+  qty: 30
+  ref: 9.01ca
+  addon: 9.01cb
+  extras:
+  - text: ALLOWANCE - saw cut $300
+    rate: 10.0
+    qty: 30
+    part: sub
+- item: '10.01'
+  desc: Sawcut and mill existing asphalt 40 mm
+  unit: m2
+  qty: 95
+  ref: 10.01a
+  extras:
+  - text: ALLOWANCE - saw cut
+    rate: 300
+    qty: 1
+    part: sub
+  - text: ALLOWANCE - tip millings $15/m3 loose, no markup
+    rate: 15
+    qty: 4.94
+    part: sub
+    mk: 0
+- item: '10.02'
+  desc: Size 20 Type V asphalt to design level
+  unit: m3
+  qty: 3
+  extras:
+  - text: ALLOWANCE 7.2 t @ $260/t - ES Asphalt
+    rate: 624.0
+    qty: 3
+    part: sub
+- item: '10.03'
+  desc: Tack coat
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE
+    rate: 350
+    qty: 1
+    part: sub
+- item: '10.04'
+  desc: 65-80 mm size 20 Type SI base course
+  unit: m2
+  qty: 75
+  extras:
+  - text: ALLOWANCE
+    rate: 85
+    qty: 75
+    part: sub
+- item: '10.05'
+  desc: 35 mm size 10 Type V wearing course
+  unit: m2
+  qty: 95
+  extras:
+  - text: ALLOWANCE
+    rate: 45
+    qty: 95
+    part: sub
+- item: '10.06'
+  desc: Wombat crossing line marking
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE
+    rate: 1800
+    qty: 1
+    part: sub
+- item: '11.01'
+  desc: R7-4 'END' sign with post
+  unit: no.
+  qty: 7
+  ref: 11P
+- item: '11.02'
+  desc: R7-2 'AHEAD' sign, brackets and clips
+  unit: no.
+  qty: 7
+  ref: 11B
+- item: '11.03'
+  desc: G9-58A 'CYCLISTS DISMOUNT' sign with post
+  unit: no.
+  qty: 5
+  ref: 11P
+- item: '11.04'
+  desc: R8-2 'SHARED FOOTWAY' sign with post
+  unit: no.
+  qty: 17
+  ref: 11P
+- item: '11.05'
+  desc: R1-2 'GIVE WAY' sign with post
+  unit: no.
+  qty: 4
+  ref: 11P
+- item: '11.06'
+  desc: W8-32 'PRIORITY PATH CROSSING' sign with post
+  unit: no.
+  qty: 4
+  ref: 11P
+- item: '11.07'
+  desc: R5-35D No Stopping sign with post
+  unit: no.
+  qty: 2
+  ref: 11P
+- item: '11.08'
+  desc: R5-35L No Stopping sign with post
+  unit: no.
+  qty: 2
+  ref: 11P
+- item: '11.09'
+  desc: W6-8 Road Ahead sign with post
+  unit: no.
+  qty: 2
+  ref: 11P
+- item: '11.10'
+  desc: W8-23 double arrow sign with post
+  unit: no.
+  qty: 1
+  ref: 11P
+- item: '11.11'
+  desc: Parallel parking left sign with post
+  unit: no.
+  qty: 3
+  ref: 11P
+- item: '11.12'
+  desc: Parallel parking right sign with post
+  unit: no.
+  qty: 3
+  ref: 11P
+- item: '11.13'
+  desc: Parallel parking 2 hr sign with post
+  unit: no.
+  qty: 2
+  ref: 11P
+- item: '11.14'
+  desc: Relocate give way sign Ch5 to Ch10
+  unit: no.
+  qty: 1
+  ref: 11R
+- item: '11.15'
+  desc: Move parallel parking sign (Ch700)
+  unit: no.
+  qty: 1
+  ref: 11R
+- item: '11.16'
+  desc: Move pedestrian crossing sign (Ch770)
+  unit: no.
+  qty: 1
+  ref: 11R
+- item: '11.17'
+  desc: Change parking sign face to parallel parking
+  unit: no.
+  qty: 3
+  ref: 11B
+- item: '12.01'
+  desc: Adjust water valve pits / hydrants (Ch790, 925, 1067)
+  unit: no.
+  qty: 3
+  ref: 12.01a
+- item: '12.02'
+  desc: Frangible timber bollards incl. footing
+  unit: no.
+  qty: 350
+  ref: 12.02a
+- item: '12.03'
+  desc: Adjust sewer manhole cover (CH300)
+  unit: no.
+  qty: 1
+  ref: 12.03a
+- item: '12.04'
+  desc: Adjust Telstra pits (Ch768, 925, 1090)
+  unit: no.
+  qty: 3
+  extras:
+  - text: ALLOWANCE - asset owner may require own contractor
+    rate: 900
+    qty: 3
+    part: sub
+- item: 12.05a
+  desc: Classic Plaza Seat with arm rests incl. footings (Council row 83)
+  unit: no.
+  qty: 2
+  ref: 12.05a1
+- item: 12.05b
+  desc: Classic Plaza Seat incl. sawcut and reinstate asphalt (Council row 84)
+  unit: no.
+  qty: 1
+  ref: 12.05b1
+  extras:
+  - text: ALLOWANCE - saw cut and asphalt reinstatement
+    rate: 600
+    qty: 1
+    part: sub
+- item: '12.06'
+  desc: Shared path holding rails
+  unit: no.
+  qty: 4
+  ref: 12.06a
+- item: '12.07'
+  desc: Remove and dispose existing bollards
+  unit: Item
+  qty: 1
+  ref: 12.07a
+  extras:
+  - text: ALLOWANCE - tip, no markup
+    rate: 300
+    qty: 1
+    part: sub
+    mk: 0
+- item: '12.08'
+  desc: 'Station entrance garden bed: salvage/reinstall bluestone'
+  unit: Item
+  qty: 1
+  ref: 12.08a
+  addon: 12.08b
+- item: '12.09'
+  desc: Webforge Monowills balustrade, Ch820-914 & Ch921-1080
+  unit: m
+  qty: 253
+  extras:
+  - text: ALLOWANCE - Webforge / installer quote needed
+    rate: 320
+    qty: 253
+    part: sub
+- item: '12.10'
+  desc: CCTV of drainage
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE
+    rate: 1800
+    qty: 1
+    part: sub
+- item: PS1
+  desc: 'Alt: 2.5 m 125 mm concrete path (area as 6.01)'
+  unit: m2
+  qty: 2175
+  ref: PS1a
+  addon: PS1b
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS2
+  desc: 'Alt: 2.0-2.5 m concrete path (area as 6.02)'
+  unit: m2
+  qty: 579
+  ref: PS2a
+  addon: PS2b
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS3
+  desc: Tree removal and stump grinding, Level 5 arborist
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE - tree count unknown
+    rate: 3500
+    qty: 1
+    part: sub
+- item: PS4
+  desc: Break out and dispose non-rippable rock
+  unit: m3
+  qty: 1
+  ref: PS4a
+  extras:
+  - text: ALLOWANCE - tip $15/m3 loose x 1.3, no markup
+    rate: 15
+    qty: 1.3
+    part: sub
+    mk: 0
+- item: PS5
+  desc: Liaise / coordinate Powercor conduit pre-install
+  unit: Item
+  qty: 1
+  ref: PS5a
+  addon: PS5b
+- item: PS6
+  desc: Remove and relocate chain mesh fence (Ch60-140)
+  unit: m
+  qty: 1
+  ref: PS6a
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS7
+  desc: Spread 100 mm site topsoil to nature strips
+  unit: m2
+  qty: 1
+  ref: PS7a
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS8
+  desc: Import weed-free topsoil 100 mm
+  unit: m2
+  qty: 1
+  ref: PS8a
+  addon: PS8b
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS9
+  desc: Native seeding
+  unit: m2
+  qty: 1
+  extras:
+  - text: ALLOWANCE - hydroseed
+    rate: 2.5
+    qty: 1
+    part: sub
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS10
+  desc: Remove/lop vegetation, Level 5 arborist
+  unit: Item
+  qty: 1
+  extras:
+  - text: ALLOWANCE
+    rate: 3000
+    qty: 1
+    part: sub
+- item: PS11
+  desc: Sawcut seal, dispose, reinstate
+  unit: m
+  qty: 1
+  extras:
+  - text: ALLOWANCE
+    rate: 38.0
+    qty: 1
+    part: sub
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS12
+  desc: R7-1-4 'BICYCLE LANE ONLY' signs
+  unit: no.
+  qty: 1
+  ref: 11P
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS13
+  desc: R8-3 'SEPARATED BIKE AND PEDESTRIAN' signs
+  unit: no.
+  qty: 1
+  ref: 11P
+  alternative: true
+  status: Rate only - qty blank/rate only in Council schedule
+- item: PS14
+  desc: Replace pit lid with bike-safe grate (Ch660)
+  unit: no.
+  qty: 1
+  ref: PS14a
+- item: PS15
+  desc: Adjust kerb for DDA crossing (Ch708)
+  unit: Item
+  qty: 1
+  ref: PS15a
+  addon: PS15b
+  extras:
+  - text: ALLOWANCE - saw cut + kerb ramp 6 m
+    rate: 1300
+    qty: 1
+    part: sub
+- item: PS16
+  desc: Dayworks (Council fixed sum $100,000)
+  unit: Item
+  qty: 1
+  extras:
+  - text: Council fixed dayworks sum - no markup
+    rate: 100000
+    qty: 1
+    part: sub
+    mk: 0
+flags:
+- severity: high
+  flag: 'Drawings are PRELIMINARY (NOT FOR CONSTRUCTION) 13/05/2026. Lump sum, quantities not a contract document: BPH carries
+    quantity risk.'
+- severity: high
+  flag: 'Pavement conflict: Schedule B 100 mm Class 2 FCR vs Tech Spec 75 mm min Class 2 20 mm vs PS items Class 3 CR. RFI
+    before rates are locked.'
+- severity: high
+  flag: '12.02 bollards: about 400 symbols counted by image analysis, 350 priced. Count in Bluebeam - biggest quantity risk.'
+- severity: high
+  flag: 'No rock job quote. Rock on Hopleys list 28/07/2026 + Pricer cartage at 1 h/load. Castlemaine is about 2 h/load: about
+    28 loads short, ~$5,600 not in the rates. Get a delivered FCR quote.'
+- severity: medium
+  flag: Asphalt ($32/m2), concrete ($320/$340 m3), kerb, line marking, signs, seats, balustrade ($320/m), bricklayer, RCP,
+    TGSI, timber edging and bollards are ALLOWANCES - see Quotes needed.
+- severity: medium
+  flag: 'Quantities assumed: 4.01-4.03 lengths, 8.01, 8.03, 9.01 areas, 10.01-10.05, 11.05-11.13, 12.06, TPZ lengths (6.04/6.05),
+    6.03, 6.06.'
+- severity: medium
+  flag: 'Schedule B numbering: 9.01 x3 shown as 9.01a/b/c (rows 50-52); 12.05 x2 as 12.05a/b (rows 83-84). 10.03 and 10.06
+    have no Council qty.'
+- severity: medium
+  flag: 'PS1/PS2, PS6-PS9, PS11-PS13 are rate only and marked alternative (PS1/PS2 at their full areas). The console total
+    leaves them out, but the 0.4.20 xlsx and html totals still add them in (about $371,900): use the console figure. RFI:
+    are PS1/PS2 alternatives or additions?'
+- severity: medium
+  flag: PS16 dayworks $100,000 is Council fixed; carried at cost with no markup so the total matches Council Schedule B.
+- severity: medium
+  flag: Whole crew-days per item (Pricer ROUNDUP) add about $11,900 in section 6 and $6,600 in section 9 against the 20/12/2026
+    estimate, because small paths, TPZ areas and each crossing type are each rounded up to a full day. If these are built
+    in the same runs, set explicit days.
+- severity: low
+  flag: Mobilisation float (20 h) is inside 1.01 as the second stage of 1.01b - ignore any indicative mobilisation flag.
+- severity: low
+  flag: Pricer uses tipper $140/h (confirmed 16/11/2026) and T770 $170/h; the 20/12/2026 estimate used tandem $150 and S330
+    $160.
